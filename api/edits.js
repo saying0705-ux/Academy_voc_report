@@ -1,0 +1,86 @@
+// 학원 VOC 보고서 온라인 수정 저장 API (Vercel 서버 함수, 추가 설치 없음)
+// 필요한 환경변수
+//  - KV_REST_API_URL / KV_REST_API_TOKEN  (Vercel Storage > Upstash Redis 연결 시 자동 생성)
+//    또는 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
+const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+
+async function redis(cmds) {
+  const r = await fetch(URL_ + '/pipeline', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmds),
+  });
+  if (!r.ok) throw new Error('storage ' + r.status);
+  return r.json();
+}
+
+// 저장 가능한 서식만 남김: 굵게(b, strong), 줄바꿈(br), 강조 표시(span/b class)
+function clean(html) {
+  let s = String(html == null ? '' : html).slice(0, 20000);
+  s = s.replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, '');
+  s = s.replace(/<\/?([a-zA-Z0-9]+)([^>]*)>/g, (m, tag, attrs) => {
+    const t = tag.toLowerCase();
+    if (!['b', 'strong', 'br', 'span', 'i'].includes(t)) return '';
+    if (m.startsWith('</')) return t === 'br' ? '' : '</' + t + '>';
+    const c = /class\s*=\s*"([a-zA-Z0-9_\- ]{1,60})"/.exec(attrs);
+    const style = /style\s*=\s*"(color:var\(--sub\))"/.exec(attrs);
+    return '<' + t + (c ? ' class="' + c[1] + '"' : '') + (style ? ' style="' + style[1] + '"' : '') + '>';
+  });
+  return s;
+}
+
+function key(rev) {
+  return 'voc-report:' + String(rev || 'r0').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!URL_ || !TOKEN) return res.status(503).json({ error: 'storage_not_configured' });
+  try {
+    if (req.method === 'GET') {
+      const k = key(req.query.rev);
+      const [all] = await redis([['HGETALL', k]]);
+      const arr = all.result || [];
+      const edits = {};
+      let meta = null;
+      for (let i = 0; i < arr.length; i += 2) {
+        if (arr[i] === '_meta') { try { meta = JSON.parse(arr[i + 1]); } catch (e) {} }
+        else edits[arr[i]] = arr[i + 1];
+      }
+      return res.status(200).json({ edits, meta });
+    }
+
+    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const k = key(body.rev || req.query.rev);
+
+    if (req.method === 'POST' && body.check) return res.status(200).json({ ok: true });
+
+    if (req.method === 'POST') {
+      const changes = body.changes || {};
+      const ids = Object.keys(changes).filter(id => /^e\d{1,4}$/.test(id)).slice(0, 300);
+      const cmds = [];
+      const set = [];
+      const del = [];
+      for (const id of ids) {
+        if (changes[id] === null) del.push(id);
+        else set.push(id, clean(changes[id]));
+      }
+      if (set.length) cmds.push(['HSET', k, ...set]);
+      if (del.length) cmds.push(['HDEL', k, ...del]);
+      const meta = { at: new Date().toISOString(), by: String(body.by || '').slice(0, 20) };
+      cmds.push(['HSET', k, '_meta', JSON.stringify(meta)]);
+      await redis(cmds);
+      return res.status(200).json({ ok: true, saved: ids.length, meta });
+    }
+
+    if (req.method === 'DELETE') {
+      await redis([['DEL', k]]);
+      return res.status(200).json({ ok: true });
+    }
+
+    return res.status(405).json({ error: 'method_not_allowed' });
+  } catch (e) {
+    return res.status(500).json({ error: 'server_error' });
+  }
+};
