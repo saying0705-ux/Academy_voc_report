@@ -2,8 +2,15 @@
 // 필요한 환경변수
 //  - KV_REST_API_URL / KV_REST_API_TOKEN  (Vercel Storage > Upstash Redis 연결 시 자동 생성)
 //    또는 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// 저장소 연결 정보 찾기: 연결할 때 붙는 접두어(예: STORAGE_, KV_)가 달라도 자동으로 찾습니다
+function pick(ends) {
+  const env = process.env;
+  for (const e of ends) if (env[e]) return env[e];
+  const k = Object.keys(env).find(n => ends.some(e => n.endsWith(e)) && env[n]);
+  return k ? env[k] : '';
+}
+const URL_ = pick(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL', 'REDIS_REST_API_URL', 'REDIS_REST_URL']).replace(/\/$/, '');
+const TOKEN = pick(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN', 'REDIS_REST_API_TOKEN', 'REDIS_REST_TOKEN']);
 
 async function redis(cmds) {
   const r = await fetch(URL_ + '/pipeline', {
@@ -36,7 +43,11 @@ function key(rev) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN) return res.status(503).json({ error: 'storage_not_configured' });
+  if (!URL_ || !TOKEN) {
+    // 진단용: 값은 숨기고 저장소 관련 환경변수 '이름'만 보여 줍니다
+    const names = Object.keys(process.env).filter(n => /KV|REDIS|UPSTASH/i.test(n));
+    return res.status(503).json({ error: 'storage_not_configured', found_env_names: names });
+  }
   try {
     if (req.method === 'GET') {
       const k = key(req.query.rev);
