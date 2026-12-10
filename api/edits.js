@@ -37,6 +37,15 @@ function clean(html) {
   return s;
 }
 
+// 표 배치(행 순서·삭제·표 삭제) 값 검사: {"o":[행번호...],"d":[삭제 행번호...],"x":0|1}
+function layout(v) {
+  try {
+    const L = JSON.parse(String(v).slice(0, 5000));
+    const nums = a => (Array.isArray(a) ? a : []).filter(n => Number.isInteger(n) && n >= 0 && n < 1000).slice(0, 500);
+    return JSON.stringify({ o: nums(L.o), d: nums(L.d), x: L.x ? 1 : 0 });
+  } catch (e) { return ''; }
+}
+
 function key(rev) {
   return 'voc-report:' + String(rev || 'r0').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
 }
@@ -69,12 +78,13 @@ module.exports = async (req, res) => {
 
     if (req.method === 'POST') {
       const changes = body.changes || {};
-      const ids = Object.keys(changes).filter(id => /^e\d{1,4}$/.test(id)).slice(0, 300);
+      const ids = Object.keys(changes).filter(id => /^(e\d{1,4}|L\d{1,3})$/.test(id)).slice(0, 300);
       const cmds = [];
       const set = [];
       const del = [];
       for (const id of ids) {
         if (changes[id] === null) del.push(id);
+        else if (id[0] === 'L') { const v = layout(changes[id]); if (v) set.push(id, v); }
         else set.push(id, clean(changes[id]));
       }
       if (set.length) cmds.push(['HSET', k, ...set]);

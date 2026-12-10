@@ -143,20 +143,50 @@
   body.editing [data-eid]:hover{outline-color:var(--blue);background:rgba(47,95,208,.04)}
   body.editing [data-eid]:focus{outline:2px solid var(--blue);background:#fff}
   body.editing [data-eid].dirty{box-shadow:inset 3px 0 0 var(--red)}
-  .ed-guide{display:none;position:sticky;top:0;z-index:40;background:#fff4dd;border:1px solid #f0d9a6;color:#6b4e00;font-size:12.5px;padding:8px 14px;border-radius:8px;margin-bottom:12px}
+  .ed-guide{display:none;position:sticky;top:58px;z-index:40;background:#fff4dd;border:1px solid #f0d9a6;color:#6b4e00;font-size:12.5px;padding:8px 14px;border-radius:8px;margin-bottom:12px}
   body.editing .ed-guide{display:block}
   .ed-last{font-size:12px;color:var(--sub);margin-top:4px}
+
+  /* 표 편집: 행 이동·삭제, 표 삭제, 빈 칸 자동 숨김 */
+  body:not(.editing) .ed-del, body:not(.editing) .ed-empty, body:not(.editing) .ed-gone{display:none!important}
+  body.editing tr.ed-del td{opacity:.35;text-decoration:line-through}
+  body.editing table.ed-del{opacity:.35;outline:2px dashed var(--red);outline-offset:3px}
+  body.editing tr.ed-empty td{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(224,58,46,.06) 6px 12px)}
+  body.editing tr.ed-cur td{background:rgba(47,95,208,.06)}
+  .ed-rowbar{position:absolute;z-index:60;display:none;gap:4px;background:#fff;border:1px solid #d5dbe6;border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(20,30,60,.16)}
+  body.editing .ed-rowbar.on{display:flex}
+  .ed-rowbar button{appearance:none;font:inherit;font-size:12px;font-weight:700;min-width:30px;height:30px;padding:0 9px;border:1px solid #e3e6ec;border-radius:7px;background:#fff;color:#1c2230;cursor:pointer;white-space:nowrap}
+  .ed-rowbar button:hover{border-color:#1c2230}
+  .ed-rowbar button.warn{color:#e03a2e}
+  .ed-rowbar button:disabled{opacity:.35;cursor:default}
+  @media print{.ed-rowbar{display:none!important}}
   @media print{.ed-bar,.ed-guide{display:none!important}[data-eid]{outline:none!important;box-shadow:none!important}}
-.wk-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.wk-nav a{font-size:12.5px;text-decoration:none;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:var(--card,#fff)}.wk-nav a:hover{color:var(--ink);border-color:var(--ink)}.wk-nav a.on{color:#fff;background:var(--ink);border-color:var(--ink)}@media print{.wk-nav{display:none}}
+
+  /* 상단 주차 메뉴 */
+  .wkbar{position:sticky;top:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e3e6ec}
+  .wkbar-in{max-width:1040px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
+  .wkbar-t{font-size:12.5px;font-weight:700;color:#5b6577;white-space:nowrap}
+  .wkbar-list{flex:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:2px 0 4px}
+  .wkbar-list::-webkit-scrollbar{height:5px}.wkbar-list::-webkit-scrollbar-thumb{background:#c9cfdb;border-radius:9px}
+  .wkbar .wk{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #e3e6ec;border-radius:99px;background:#fff;color:#1c2230;text-decoration:none;font-size:13px;white-space:nowrap}
+  .wkbar .wk span{font-size:11.5px;color:#5b6577}
+  .wkbar .wk i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#e03a2e;border-radius:99px;padding:0 7px}
+  .wkbar .wk:hover{border-color:#1c2230}
+  .wkbar .wk.on{background:#1c2230;border-color:#1c2230;color:#fff}.wkbar .wk.on span{color:#c9cfdb}
+  .wkbar .wk:focus-visible,.wkbar-new:focus-visible{outline:2px solid #2f5fd0;outline-offset:2px}
+  .wkbar-new{flex:none;font-size:12.5px;font-weight:700;color:#e03a2e;text-decoration:none;white-space:nowrap}
+  @media(max-width:600px){.wkbar .wk span{display:none}.wkbar-in{padding:8px 12px}}
+  @media print{.wkbar{display:none}}
 </style>
 </head>
 <body>
+<div class="wkbar" id="wkbar"></div>
+<script src="/weeks.js"></script>
 <div class="wrap">
 
 <header>
   <div class="crumb">채널마케팅본부 › 학원 VOC</div>
   <h1>학원 VOC 주간 현황</h1>
-  <nav class="wk-nav" aria-label="주차 이동"><a href="/">전체 주차 목록</a><a href="/reports/2026-12-10/">다음 주 (12.10 보고) →</a></nav>
   <div class="meta">분석 기간 2026.11.26 ~ 12.02 방문분(지난 분석 11/26 이후) · 조회 12.03 · 출처: GI SYNC 영업관리 대시보드(학원 VOC 목록, 방문기록 1,031건)</div>
 </header>
 
@@ -377,8 +407,61 @@
     els.push(el);
   });
   els.forEach((el,i)=>{el.dataset.eid='e'+i;el.dataset.orig=el.innerHTML;el.dataset.base=el.innerHTML});
+
+  // ---- 표 편집 (행 위·아래 이동, 행 삭제, 표 삭제) ----
+  const tables=[...document.querySelectorAll('.wrap table')].filter(t=>!t.closest(SKIP));
+  const dataRows=t=>[...t.rows].filter(r=>!r.querySelector('th'));
+  tables.forEach((t,ti)=>{t.dataset.tid=ti;dataRows(t).forEach((r,ri)=>r.dataset.ri=ri)});
+  const layOf=ti=>{const t=tables[ti],rs=dataRows(t);return JSON.stringify({o:rs.map(r=>+r.dataset.ri),d:rs.filter(r=>r.classList.contains('ed-del')).map(r=>+r.dataset.ri),x:t.classList.contains('ed-del')?1:0})};
+  function applyLay(ti,s){
+    let L;try{L=JSON.parse(s)}catch(e){return}
+    const t=tables[ti];if(!t)return;const rs=dataRows(t);if(!rs.length&&!L.x)return;
+    const by={};rs.forEach(r=>by[r.dataset.ri]=r);
+    if(rs.length){const par=rs[0].parentNode;(L.o||[]).forEach(i=>{if(by[i])par.appendChild(by[i])})}
+    rs.forEach(r=>r.classList.toggle('ed-del',(L.d||[]).includes(+r.dataset.ri)));
+    t.classList.toggle('ed-del',!!L.x);
+  }
+  const layOrig=tables.map((t,ti)=>layOf(ti)),layBase=layOrig.slice();
+  function markEmpty(){
+    tables.forEach(t=>{
+      dataRows(t).forEach(r=>r.classList.toggle('ed-empty',[...r.cells].every(c=>!c.textContent.trim())));
+      const left=dataRows(t).filter(r=>!r.classList.contains('ed-del')&&!r.classList.contains('ed-empty'));
+      t.classList.toggle('ed-gone',dataRows(t).length>0&&!left.length);
+    });
+    els.forEach(el=>{if(el.tagName!=='TD')el.classList.toggle('ed-empty',!el.textContent.trim())});
+  }
+  const rb=document.createElement('div');rb.className='ed-rowbar';
+  rb.innerHTML='<button type="button" data-a="up" title="위로 이동">↑</button><button type="button" data-a="down" title="아래로 이동">↓</button><button type="button" data-a="del" class="warn">행 삭제</button><button type="button" data-a="tdel" class="warn">표 삭제</button>';
+  document.body.appendChild(rb);
+  let curRow=null;
+  function placeBar(r){
+    if(curRow)curRow.classList.remove('ed-cur');curRow=r;r.classList.add('ed-cur');rb.classList.add('on');
+    const t=r.closest('table'),rs=dataRows(t),i=rs.indexOf(r);
+    rb.querySelector('[data-a=up]').disabled=i<=0;rb.querySelector('[data-a=down]').disabled=i>=rs.length-1;
+    rb.querySelector('[data-a=del]').textContent=r.classList.contains('ed-del')?'행 복원':'행 삭제';
+    rb.querySelector('[data-a=tdel]').textContent=t.classList.contains('ed-del')?'표 복원':'표 삭제';
+    const b=r.getBoundingClientRect(),w=rb.offsetWidth||230;
+    let left=b.right+8,top=b.top+b.height/2-19;
+    if(left+w>innerWidth-8){left=b.left-w-8;if(left<8){left=b.right-w;top=b.top-42}}
+    rb.style.left=(scrollX+Math.max(8,left))+'px';rb.style.top=(scrollY+top)+'px';
+  }
+  function hideBar(){rb.classList.remove('on');if(curRow)curRow.classList.remove('ed-cur');curRow=null}
+  const editing=()=>document.body.classList.contains('editing');
+  document.addEventListener('mouseover',e=>{if(!editing())return;const r=e.target.closest('tr[data-ri]');if(r&&r!==curRow)placeBar(r)});
+  document.addEventListener('focusin',e=>{if(!editing())return;const r=e.target.closest('tr[data-ri]');if(r)placeBar(r)});
+  window.addEventListener('scroll',()=>{if(curRow&&editing())placeBar(curRow)},{passive:true});
+  rb.addEventListener('mousedown',e=>e.preventDefault());
+  rb.addEventListener('click',e=>{
+    const a=e.target.closest('button')?.dataset.a;if(!a||!curRow)return;
+    const r=curRow,t=r.closest('table'),rs=dataRows(t),i=rs.indexOf(r);
+    if(a==='up'&&i>0)rs[i-1].before(r);
+    if(a==='down'&&i<rs.length-1)rs[i+1].after(r);
+    if(a==='del')r.classList.toggle('ed-del');
+    if(a==='tdel')t.classList.toggle('ed-del');
+    refresh();placeBar(r);
+  });
   const guide=document.createElement('div');guide.className='ed-guide';
-  guide.textContent='수정 모드입니다. 점선 상자 안의 글을 눌러 고친 뒤 "저장"을 누르면 이 링크를 보는 모든 사람에게 바로 반영됩니다. (Ctrl+S로도 저장)';
+  guide.textContent='수정 모드입니다. 점선 상자 안의 글을 눌러 고친 뒤 "저장"을 누르면 이 링크를 보는 모든 사람에게 바로 반영됩니다. (Ctrl+S로도 저장) 표의 행에 마우스를 올리면 위·아래 이동, 행 삭제, 표 삭제 버튼이 나옵니다. 내용을 모두 지운 칸·행은 저장 후 화면에서 사라집니다.';
   document.querySelector('.wrap').prepend(guide);
   const last=document.createElement('div');last.className='ed-last';
   document.querySelector('header').appendChild(last);
@@ -393,36 +476,40 @@
       if(r.status===503){online=false;why='Vercel에 저장소(Upstash Redis)가 아직 연결되지 않았습니다';return}
       if(!r.ok){online=false;why='저장 서버에 연결할 수 없습니다';return}
       const j=await r.json();
-      Object.entries(j.edits||{}).forEach(([id,html])=>{const el=document.querySelector('[data-eid="'+id+'"]');if(el){el.innerHTML=clean(html);el.dataset.base=el.innerHTML}});
+      Object.entries(j.edits||{}).forEach(([id,html])=>{if(/^L\d+$/.test(id)){const ti=+id.slice(1);applyLay(ti,html);if(tables[ti])layBase[ti]=layOf(ti);return}const el=document.querySelector('[data-eid="'+id+'"]');if(el){el.innerHTML=clean(html);el.dataset.base=el.innerHTML}});
+      markEmpty();
       showMeta(j.meta);
     }catch(e){online=false;why='저장 서버에 연결할 수 없습니다'}
   }
+  markEmpty();
   load();
   const dirty=()=>els.filter(el=>el.innerHTML!==el.dataset.base);
-  function refresh(){const d=dirty();els.forEach(el=>el.classList.toggle('dirty',el.innerHTML!==el.dataset.base));sv.disabled=!d.length;say(d.length?'저장 안 한 수정 '+d.length+'곳':'수정 중')}
+  const dirtyT=()=>tables.map((t,ti)=>ti).filter(ti=>layOf(ti)!==layBase[ti]);
+  function refresh(){const d=dirty().length+dirtyT().length;els.forEach(el=>el.classList.toggle('dirty',el.innerHTML!==el.dataset.base));markEmpty();sv.disabled=!d;say(d?'저장 안 한 수정 '+d+'곳':'수정 중')}
   function setEdit(on){
     document.body.classList.toggle('editing',on);bar.classList.remove('ask');
     tg.textContent=on?'수정 끝내기':'수정하기';tg.setAttribute('aria-pressed',on);
     els.forEach(el=>{if(on){el.contentEditable='true';el.spellcheck=false}else el.removeAttribute('contenteditable')});
-    if(on)refresh();else say('');
+    if(on)refresh();else{say('');hideBar();markEmpty()}
   }
   tg.addEventListener('click',()=>{
     if(document.body.classList.contains('editing')){
-      if(dirty().length&&tg.dataset.ask!=='1'){tg.dataset.ask='1';say('저장 안 한 수정이 있습니다. 한 번 더 누르면 버리고 끝냅니다',true);setTimeout(()=>delete tg.dataset.ask,3000);return}
-      delete tg.dataset.ask;dirty().forEach(el=>el.innerHTML=el.dataset.base);setEdit(false);return;
+      if((dirty().length||dirtyT().length)&&tg.dataset.ask!=='1'){tg.dataset.ask='1';say('저장 안 한 수정이 있습니다. 한 번 더 누르면 버리고 끝냅니다',true);setTimeout(()=>delete tg.dataset.ask,3000);return}
+      delete tg.dataset.ask;dirty().forEach(el=>el.innerHTML=el.dataset.base);dirtyT().forEach(ti=>applyLay(ti,layBase[ti]));setEdit(false);return;
     }
     if(!online){say(why||'저장 서버에 연결할 수 없습니다',true);return}
     setEdit(true);
   });
   async function save(){
-    const d=dirty();if(!d.length)return;
+    const d=dirty(),dt=dirtyT();if(!d.length&&!dt.length)return;
     const changes={};d.forEach(el=>{const v=clean(el.innerHTML);changes[el.dataset.eid]=(v===el.dataset.orig)?null:v});
+    dt.forEach(ti=>{const v=layOf(ti);changes['L'+ti]=(v===layOrig[ti])?null:v});
     sv.disabled=true;say('저장 중…');
     try{
       const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:REV,changes})});
       if(!r.ok)throw new Error('저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요');
       const j=await r.json();
-      d.forEach(el=>{el.innerHTML=clean(el.innerHTML);el.dataset.base=el.innerHTML});
+      d.forEach(el=>{el.innerHTML=clean(el.innerHTML);el.dataset.base=el.innerHTML});dt.forEach(ti=>layBase[ti]=layOf(ti));
       showMeta(j.meta);refresh();say('저장됨 · 모두에게 반영되었습니다');
     }catch(e){sv.disabled=false;say(e.message,true)}
   }
@@ -432,7 +519,7 @@
     if(rs.dataset.ask!=='1'){rs.dataset.ask='1';rs.textContent='한 번 더 누르면 원본으로';setTimeout(()=>{delete rs.dataset.ask;rs.textContent='원본으로 되돌리기'},3000);return}
     delete rs.dataset.ask;rs.textContent='원본으로 되돌리기';say('되돌리는 중…');
     try{const r=await fetch(API+'?rev='+encodeURIComponent(REV),{method:'DELETE'});if(!r.ok)throw 0;
-      els.forEach(el=>{el.innerHTML=el.dataset.orig;el.dataset.base=el.dataset.orig});last.textContent='';refresh();say('원본으로 되돌렸습니다 · 모두에게 반영');}
+      say('원본으로 되돌렸습니다 · 모두에게 반영');setTimeout(()=>location.reload(),600);}
     catch(e){say('되돌리지 못했습니다',true)}
   });
   els.forEach(el=>{
@@ -440,7 +527,7 @@
     el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
     el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&el.tagName!=='TD'){e.preventDefault();el.blur()}});
   });
-  window.addEventListener('beforeunload',e=>{if(document.body.classList.contains('editing')&&dirty().length){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{if(document.body.classList.contains('editing')&&(dirty().length||dirtyT().length)){e.preventDefault();e.returnValue=''}});
 }
 </script>
 </body>
