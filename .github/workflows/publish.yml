@@ -1,0 +1,19 @@
+name: 주간 보고서 게시
+on:
+  push:
+    paths: ['incoming/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/publish.py
+      - run: |
+          git config user.name "voc-bot"
+          git config user.email "voc-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "주간 보고서 게시"
+          git push
