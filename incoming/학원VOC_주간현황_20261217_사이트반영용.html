@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko" data-rev="voc-20261217a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>학원 VOC 주간 현황 (12.10~12.16)</title>
+<script>document.documentElement.className='js'</script>
+<noscript><style>.tabs{display:none}  .p-wait{background:#eceff4;color:#5b6577}
+  .crumb{font-size:12px;color:var(--sub);margin-bottom:6px}
+</style></noscript>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --sub:#5b6577; --line:#e3e6ec;
+    --red:#e03a2e; --red-bg:#fdecea; --blue:#2f5fd0; --blue-bg:#eaf0fc;
+    --green:#1f9d62; --green-bg:#e6f6ee; --amber:#c98200; --amber-bg:#fff4dd; --gray:#c9cfdb;
+    --yellow:#ffe600; --purple:#7a45d1; --purple-bg:#f0e9fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:3px solid var(--red);padding-bottom:14px;margin-bottom:16px}
+  h1{margin:0 0 4px;font-size:25px;letter-spacing:-.5px}
+  .meta{color:var(--sub);font-size:12.5px}
+  .tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);padding-top:6px;z-index:5}
+  .tab-btn{appearance:none;border:1px solid var(--line);border-bottom:none;background:#eceff4;color:var(--sub);
+    font:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;text-align:left}
+  .tab-btn[aria-selected="true"]{background:var(--card);color:var(--red);box-shadow:0 2px 0 var(--card);position:relative;top:1px}
+  .tab-btn small{display:block;font-weight:400;font-size:11.5px;color:var(--sub)}
+  .panel{display:block;margin-bottom:28px} .js .panel{display:none;margin-bottom:0} .js .panel.active{display:block}
+  h2{font-size:17px;margin:32px 0 12px;padding-left:10px;border-left:4px solid var(--red)}
+  h3{font-size:14.5px;margin:0 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .kpi{text-align:center;padding:14px 8px}
+  .kpi .n{font-size:30px;font-weight:800;line-height:1.1}
+  .kpi .l{color:var(--sub);font-size:12.5px;margin-top:4px}
+  .kpi .d{font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+  .kpi.red .n{color:var(--red)} .kpi.amber .n{color:var(--amber)}
+  .summary{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:16px 20px}
+  .summary ol{margin:6px 0 0;padding-left:20px} .summary li{margin:6px 0}
+  b.hl{background:linear-gradient(transparent 62%,#ffe08a 62%)}
+  .bar-row{display:grid;grid-template-columns:104px 1fr 76px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+  .bar{background:#eef0f4;border-radius:5px;height:16px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--blue);border-radius:5px}
+  .bar.red>i{background:var(--red)} .bar.green>i{background:var(--green)} .bar.amber>i{background:var(--amber)}
+  .val{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+  .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0 4px;font-size:12px;color:#fff;font-weight:700}
+  .stack span{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
+  .s-use{background:var(--green)} .s-out{background:var(--red)} .s-none{background:var(--gray);color:#3a4252}
+  .legend{font-size:12px;color:var(--sub)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+  .legend i:first-child{margin-left:0}
+  .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px;white-space:nowrap}
+  .t-red{background:var(--red-bg);color:var(--red)} .t-green{background:var(--green-bg);color:var(--green)}
+  .t-blue{background:var(--blue-bg);color:var(--blue)} .t-amber{background:var(--amber-bg);color:var(--amber)} .t-purple{background:var(--purple-bg);color:var(--purple)}
+  .so{margin-top:8px;padding:8px 12px;background:#f2f4f8;border-radius:6px;font-size:13px}
+  .so b{color:var(--red)}
+  ul{margin:6px 0;padding-left:18px} li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:#f2f4f8;font-size:12.5px;color:var(--sub)}
+  td.c,th.c{text-align:center;white-space:nowrap}
+  .up{color:var(--green);font-weight:700} .down{color:var(--red);font-weight:700}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+  .step{padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px}
+  .s1{background:var(--blue-bg);color:var(--blue)} .s2{background:var(--amber-bg);color:var(--amber)} .s3{background:var(--green-bg);color:var(--green)}
+  .arrow{color:var(--sub)}
+  footer{margin-top:30px;color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+
+  /* ===== mockup ===== */
+  .intro{background:#fff;border:1px dashed var(--purple);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+  .intro b.p{color:var(--purple)}
+  .frame{border:1px solid #cfd5df;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(20,30,60,.08);margin:12px 0 4px}
+  .frame-bar{background:#e9ecf2;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub)}
+  .frame-bar .dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c3c9d6;margin-right:5px}
+  .frame-bar .url{flex:1;background:#fff;border-radius:6px;padding:3px 10px;font-size:11.5px;color:#7b8496;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .app{display:grid;grid-template-columns:150px 1fr;min-height:200px}
+  .side{background:#1f2433;color:#aab2c5;padding:14px 10px;font-size:12.5px}
+  .side b{display:block;color:#fff;font-size:13px;margin-bottom:10px}
+  .side div{padding:6px 8px;border-radius:6px;margin:2px 0}
+  .side .on{background:#2d3550;color:#fff;font-weight:700}
+  .side .sub{padding-left:18px;font-size:12px}
+  .main{padding:16px 18px;background:#f8f9fb}
+  .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .topbar h4{margin:0;font-size:16px}
+  .sel{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:2px 11px;font-size:12px;color:var(--sub)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:4px;white-space:nowrap}
+  .b-sales{background:var(--blue-bg);color:var(--blue)} .b-lounge{background:var(--yellow);color:#3b3300} .b-cs{background:#e7e9ee;color:#4a5365}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+  .p-share{background:var(--blue-bg);color:var(--blue)} .p-sent{background:var(--amber-bg);color:var(--amber)}
+  .p-doing{background:var(--purple-bg);color:var(--purple)} .p-done{background:var(--green-bg);color:var(--green)}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .mini .n{font-size:24px;font-weight:800;line-height:1.1}
+  .mini .l{font-size:12px;color:var(--sub);margin-top:3px}
+  .est{outline:1px dashed #b9a24a;outline-offset:2px;border-radius:4px}
+  .estmark{font-size:10.5px;color:#8a6d00;background:#fff4c2;border-radius:4px;padding:0 5px;margin-left:4px;font-weight:700;white-space:nowrap}
+  .issue{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px;margin-bottom:8px}
+  .issue .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px}
+  .issue .t{font-weight:700}
+  .issue .evi{font-size:12.5px;color:var(--sub);margin:3px 0 0}
+  .issue .rec{font-size:12.5px;background:#f2f4f8;border-radius:6px;padding:5px 9px;margin-top:6px}
+  .teamcol{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .teamcol h5{margin:0 0 6px;font-size:13.5px}
+  .teamcol .split{display:flex;height:12px;border-radius:4px;overflow:hidden;margin:4px 0 6px}
+  .teamcol .split i{display:block;height:100%}
+  .teamcol ul{margin:4px 0 0;padding-left:16px;font-size:12.5px}
+  .slack{background:#fff;border:1px solid #d9dce3;border-left:4px solid #4a154b;border-radius:8px;padding:12px 16px;font-size:13px}
+  .slack .h{font-weight:800;margin-bottom:4px}
+  .slack .line{margin:2px 0}
+  .slack .thr{margin-top:8px;padding-top:8px;border-top:1px dashed #d9dce3;color:var(--sub);font-size:12.5px}
+  @media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:84px 1fr 66px}.tab-btn{padding:8px 10px;font-size:13px}.app{grid-template-columns:1fr}.side{display:none}}
+  @media (max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff;font-size:12px} .wrap{padding:0;max-width:none}
+    .tabs{display:none} .panel{display:block !important;break-before:page} .panel:first-of-type{break-before:auto}
+    .card,.summary,.issue,.frame{break-inside:avoid} h2{break-after:avoid}
+    @page{size:A4;margin:14mm}
+  }
+  .p-wait{background:#eceff4;color:#5b6577}
+  .crumb{font-size:12px;color:var(--sub);margin-bottom:6px}
+
+  /* ===== 온라인 수정 기능 ===== */
+  .ed-bar{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;max-width:calc(100% - 36px)}
+  .ed-bar button,.ed-bar input{font:inherit;font-size:13px;border-radius:99px;min-height:40px}
+  .ed-bar button{appearance:none;font-weight:700;padding:9px 15px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(20,30,60,.12)}
+  .ed-bar button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ed-bar button.save{background:var(--red);color:#fff;border-color:var(--red)}
+  .ed-bar button:disabled{opacity:.45;cursor:default}
+  .ed-bar input{border:1px solid var(--line);padding:8px 14px;width:150px;background:#fff}
+  .ed-bar button:focus-visible,.ed-bar input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .ed-bar .st{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px}
+  .ed-bar .st.err{color:var(--red);border-color:var(--red)}
+  .ed-bar .grp{display:none;gap:6px;flex-wrap:wrap;align-items:center}
+  body.editing .ed-bar .g-edit{display:flex}
+  body.editing [data-eid]{outline:1px dashed #b9c2d3;outline-offset:2px;border-radius:3px;cursor:text}
+  body.editing [data-eid]:hover{outline-color:var(--blue);background:rgba(47,95,208,.04)}
+  body.editing [data-eid]:focus{outline:2px solid var(--blue);background:#fff}
+  body.editing [data-eid].dirty{box-shadow:inset 3px 0 0 var(--red)}
+  .ed-guide{display:none;position:sticky;top:58px;z-index:40;background:#fff4dd;border:1px solid #f0d9a6;color:#6b4e00;font-size:12.5px;padding:8px 14px;border-radius:8px;margin-bottom:12px}
+  body.editing .ed-guide{display:block}
+  .ed-last{font-size:12px;color:var(--sub);margin-top:4px}
+
+  /* 표 편집: 행 이동·삭제, 표 삭제, 빈 칸 자동 숨김 */
+  body:not(.editing) .ed-del, body:not(.editing) .ed-empty, body:not(.editing) .ed-gone{display:none!important}
+  body.editing tr.ed-del td{opacity:.35;text-decoration:line-through}
+  body.editing table.ed-del{opacity:.35;outline:2px dashed var(--red);outline-offset:3px}
+  body.editing tr.ed-empty td{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(224,58,46,.06) 6px 12px)}
+  body.editing tr.ed-cur td{background:rgba(47,95,208,.06)}
+  .ed-rowbar{position:absolute;z-index:60;display:none;gap:4px;background:#fff;border:1px solid #d5dbe6;border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(20,30,60,.16)}
+  body.editing .ed-rowbar.on{display:flex}
+  .ed-rowbar button{appearance:none;font:inherit;font-size:12px;font-weight:700;min-width:30px;height:30px;padding:0 9px;border:1px solid #e3e6ec;border-radius:7px;background:#fff;color:#1c2230;cursor:pointer;white-space:nowrap}
+  .ed-rowbar button:hover{border-color:#1c2230}
+  .ed-rowbar button.warn{color:#e03a2e}
+  .ed-rowbar button:disabled{opacity:.35;cursor:default}
+  @media print{.ed-rowbar{display:none!important}}
+  @media print{.ed-bar,.ed-guide{display:none!important}[data-eid]{outline:none!important;box-shadow:none!important}}
+
+  /* 상단 주차 메뉴 */
+  .wkbar{position:sticky;top:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e3e6ec}
+  .wkbar-in{max-width:1040px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
+  .wkbar-t{font-size:12.5px;font-weight:700;color:#5b6577;white-space:nowrap}
+  .wkbar-list{flex:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:2px 0 4px}
+  .wkbar-list::-webkit-scrollbar{height:5px}.wkbar-list::-webkit-scrollbar-thumb{background:#c9cfdb;border-radius:9px}
+  .wkbar .wk{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #e3e6ec;border-radius:99px;background:#fff;color:#1c2230;text-decoration:none;font-size:13px;white-space:nowrap}
+  .wkbar .wk span{font-size:11.5px;color:#5b6577}
+  .wkbar .wk i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#e03a2e;border-radius:99px;padding:0 7px}
+  .wkbar .wk:hover{border-color:#1c2230}
+  .wkbar .wk.on{background:#1c2230;border-color:#1c2230;color:#fff}.wkbar .wk.on span{color:#c9cfdb}
+  .wkbar .wk:focus-visible,.wkbar-new:focus-visible{outline:2px solid #2f5fd0;outline-offset:2px}
+  .wkbar-new{flex:none;font-size:12.5px;font-weight:700;color:#e03a2e;text-decoration:none;white-space:nowrap}
+  @media(max-width:600px){.wkbar .wk span{display:none}.wkbar-in{padding:8px 12px}}
+  @media print{.wkbar{display:none}}
+</style>
+</head>
+<body>
+<div class="wkbar" id="wkbar"></div>
+<script src="/weeks.js"></script>
+<div class="wrap">
+
+<header>
+  <div class="crumb">채널마케팅본부 › 학원 VOC</div>
+  <h1>학원 VOC 주간 현황</h1>
+  <div class="meta">분석 기간 2026.12.10 ~ 12.16 방문분(지난 분석 12/10 이후) · 조회 12.17 · 출처: GI SYNC 영업관리 대시보드(학원 VOC 목록, 방문기록 1,230건)</div>
+</header>
+
+<div class="summary">
+  <h3>핵심 요약</h3>
+  <ol>
+    <li>이번 기간(12/10~12/16) 방문분에서 나온 학원 VOC는 <b class="hl">16건(13개 학원, 모두 개선·의견)</b>입니다. 직전 기간 18건보다 조금 줄었습니다. 방문기록은 69건이고, 직전 기간은 소급 입력이 반영돼 83건에서 88건이 됐습니다. 학원 VOC 칸 입력은 18건(26%)이며, 그중 5개 학원 항목은 아직 학원 VOC로 등록되지 않았습니다.</li>
+    <li><b class="hl">처음으로 VOC 답변 요청·답변 완료가 2건</b> 나왔습니다. 캐리잉글리시의 리드잇 70 출간 문의와 리드잇·Easy Link 레벨 배치 문의입니다. 12/16 Slack으로 발송됐고 교재개발팀이 같은 날 답변했습니다.</li>
+    <li>VOC는 서비스기획팀 8건, 교재개발팀 7건, 영업팀 1건입니다. <b class="hl">문문출은 무료 체험에서 유료 이용으로 넘어가는 단계의 요구</b>가 나왔습니다. 달리잉글리시는 무료 제공분을 2주 만에 다 쓰고 유료 결제를 시도했지만 결제가 되지 않았습니다. 에이클래스는 월 30회·연 12만원 조건을 받아들이면서 미사용 횟수 이월을 요청했습니다. <b class="hl">같은 시험지 안의 중복 문항</b>은 더나눔영어와 달리잉글리시 2곳이 제보했습니다.</li>
+    <li>NELT는 <b class="hl">신규 학생 등록·반 배정·응시 지정 절차가 복잡하다는 의견</b>이 3곳(탑스타, 리체움, 밀리에듀)에서 나왔습니다. 상위권 측정 상한, 결과 기반 교재 추천, 문문출·성취TEST와의 통합 요구도 있었습니다.</li>
+    <li>영업 현황: 방문 학원 1,181곳(+102), 방문 1,230건(+105), 재방문 필요 46곳(변동 없음)입니다. 증가분 가운데 36건은 12/9 이전 방문의 소급 입력입니다. 이번 기간에 처음 방문한 63곳 중 GI '없음'이 56%(누적 34%)로, 능률 교재를 쓰지 않던 학원 비중이 컸습니다.</li>
+  </ol>
+</div>
+
+<!-- 1. 전체 영업 현황 -->
+<h2>1. 전체 영업 현황 (지난 분석 대비)</h2>
+<div class="grid g4">
+  <div class="card kpi"><div class="n">1,181</div><div class="l">방문 학원 (누적)</div><div class="d">+102 (1,079→1,181)</div></div>
+  <div class="card kpi"><div class="n">1,230</div><div class="l">방문 건수 (누적)</div><div class="d">+105 (1,125→1,230)</div></div>
+  <div class="card kpi amber"><div class="n">47</div><div class="l">재방문 건수</div><div class="d">+3 (44→47)</div></div>
+  <div class="card kpi"><div class="n">46</div><div class="l">재방문 필요 학원</div><div class="d">0 (46→46)</div></div>
+</div>
+
+<div class="card">
+  <h3>GI · SYNC 사용 경험</h3>
+  <table>
+    <tr><th></th><th class="c">사용중</th><th class="c">이탈</th><th class="c">없음</th><th class="c">미입력</th></tr>
+    <tr><td><b>GI</b> (12/10 → 12/17)</td><td class="c">512 → 566 <span class="up">(+54)</span></td><td class="c">188 → 196 <span class="up">(+8)</span></td><td class="c">354 → 394 <span class="up">(+40)</span></td><td class="c">25 → 25</td></tr>
+    <tr><td><b>SYNC</b> (12/10 → 12/17)</td><td class="c">234 → 256 <span class="up">(+22)</span></td><td class="c">254 → 265 <span class="up">(+11)</span></td><td class="c">566 → 635 <span class="up">(+69)</span></td><td class="c">25 → 25</td></tr>
+  </table>
+  <div class="legend" style="margin-top:12px"><i class="s-use"></i>사용중<i class="s-out"></i>이탈<i class="s-none"></i>없음</div>
+  <div style="margin-top:6px"><b>누적 (응답 1,156곳)</b></div>
+  <div class="stack"><span class="s-use" style="width:49%">GI 사용 566 · 49.0%</span><span class="s-out" style="width:17%">196 · 17.0%</span><span class="s-none" style="width:34%">394 · 34.1%</span></div>
+  <div class="stack"><span class="s-use" style="width:22.1%">SYNC 256 · 22.1%</span><span class="s-out" style="width:22.9%">265 · 22.9%</span><span class="s-none" style="width:55%">635 · 54.9%</span></div>
+  <div style="margin-top:10px"><b>이번 기간 신규 방문 학원 (63곳)</b></div>
+  <div class="stack"><span class="s-use" style="width:34.9%">GI 사용 22 · 34.9%</span><span class="s-out" style="width:9.5%">6</span><span class="s-none" style="width:55.6%">35 · 55.6%</span></div>
+  <div class="stack"><span class="s-use" style="width:7.9%">5</span><span class="s-out" style="width:11.1%">7</span><span class="s-none" style="width:81%">SYNC 없음 51 · 81.0%</span></div>
+  <div class="note">누적 증가분(+102곳)에는 12/9 이전 방문의 소급 입력 39곳이 포함돼 있어, 신규 비중은 이번 기간(12/10~12/16) 처음 방문한 63곳 기준으로 따로 계산했습니다. 이탈은 GI 6곳(9.5%), SYNC 7곳(11.1%)입니다.</div>
+  <div class="so"><b>시사점</b> · 이번 기간에도 신규 학원 방문이 대부분이었습니다. 방문 69건 중 63건이 첫 방문이고, 신규 63곳 중 GI '없음'은 56%(누적 34%), SYNC '없음'은 81%(누적 55%)입니다. 방문 69건 중 57건(83%)이 지사 거래를 하지 않는 학원이고, 채택확률은 평균 0.16(누적 0.37)이며 0.8 이상은 5건(7%)입니다. 지역은 수원 영통 17, 안양 12(동안 11, 만안 1), 고양 10(덕양 9, 일산동 1), 서울 강서 9, 양천 5가 중심이었고 남양주·파주·도봉·광주 서구가 각 3건입니다.</div>
+</div>
+
+<!-- 2. VOC 접수 현황 -->
+<h2>2. 학원 VOC 접수 현황</h2>
+<div class="grid g4">
+  <div class="card kpi red"><div class="n">16</div><div class="l">이번 기간 VOC</div></div>
+  <div class="card kpi"><div class="n">13</div><div class="l">VOC가 나온 학원</div></div>
+  <div class="card kpi"><div class="n">7 · 8 · 1</div><div class="l">교재개발 · 서비스기획 · 영업</div></div>
+  <div class="card kpi"><div class="n">2 · 2</div><div class="l">답변 요청 · 답변 완료 (Slack 발송 2)</div></div>
+</div>
+
+<div class="card">
+  <h3>주차별 방문, 학원 VOC 칸 입력, VOC (방문일 기준)</h3>
+  <table>
+    <tr><th>주차</th><th class="c">방문기록</th><th class="c">학원 VOC 칸 입력</th><th>VOC (학원 수)</th></tr>
+    <tr><td>10/5주</td><td class="c">114</td><td class="c">24 (21%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:43.6%"></i></div><span class="val">17 (16)</span></div></td></tr>
+    <tr><td>10/12주</td><td class="c">153</td><td class="c">23 (15%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:76.9%"></i></div><span class="val">30 (23)</span></div></td></tr>
+    <tr><td>10/19주</td><td class="c">150</td><td class="c">21 (14%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:82.1%"></i></div><span class="val">32 (27)</span></div></td></tr>
+    <tr><td>10/26주</td><td class="c">131</td><td class="c">11 (8%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:82.1%"></i></div><span class="val">32 (19)</span></div></td></tr>
+    <tr><td>11/2주</td><td class="c">120</td><td class="c">10 (8%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:38.5%"></i></div><span class="val">15 (11)</span></div></td></tr>
+    <tr><td>11/9주</td><td class="c">135</td><td class="c">13 (10%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:82.1%"></i></div><span class="val">32 (20)</span></div></td></tr>
+    <tr><td>11/16주</td><td class="c">194</td><td class="c">18 (9%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:100%"></i></div><span class="val">39 (21)</span></div></td></tr>
+    <tr><td>11/23주</td><td class="c">51</td><td class="c">10 (20%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:46.2%"></i></div><span class="val">18 (9)</span></div></td></tr>
+    <tr><td>11/30주</td><td class="c">50</td><td class="c">10 (20%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:41%"></i></div><span class="val">16 (10)</span></div></td></tr>
+    <tr><td>12/7주</td><td class="c">86</td><td class="c">22 (26%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:43.6%"></i></div><span class="val">17 (11)</span></div></td></tr>
+    <tr><td>12/14주 (12/14~12/16, 3일)</td><td class="c">46</td><td class="c">11 (24%)</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar amber"><i style="width:30.8%"></i></div><span class="val">12 (9)</span></div></td></tr>
+  </table>
+  <div class="note">이번 분석 기간(12/10~12/16)은 방문기록 69건 중 학원 VOC 칸 입력 18건(26%), 대시보드 학원 VOC 목록에 등록된 VOC 16건(13개 학원)입니다. 일자별 방문은 12/10 15건, 12/11 8건, 12/14 15건, 12/15 17건, 12/16 14건입니다. 학원 VOC 칸에 입력됐지만 아직 VOC로 등록되지 않은 학원은 에이클래스영어학원(문문출 미사용 횟수 이월), 에이블수학영어학원(문마중 호평), 대치CSJ덕은어학원(본원 학습관리 시스템 사용), 더위너스학원(퀵퀴즈 PC 사용 호평), 광교아이비스영어학원(Quick Quiz 학생별 데이터 누적 문의) 5곳입니다. 11/16주는 소급 입력·정리가 반영돼 지난 분석(167건, 32건)과 수치가 다릅니다.</div>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h3>팀별 (이번 기간 16건)</h3>
+    <div class="bar-row"><span>서비스기획팀</span><div class="bar"><i style="width:100%"></i></div><span class="val">8 · 50%</span></div>
+    <div class="bar-row"><span>교재개발팀</span><div class="bar"><i style="width:87.5%"></i></div><span class="val">7 · 44%</span></div>
+    <div class="bar-row"><span>영업팀</span><div class="bar"><i style="width:12.5%"></i></div><span class="val">1 · 6%</span></div>
+    <div class="bar-row"><span>마케팅팀</span><div class="bar"><i style="width:0%"></i></div><span class="val">0</span></div>
+    <div class="note">직전 기간(12/3~12/9) 18건은 교재개발 8, 서비스기획 8, 영업 2건이었습니다. 벨웨더영어학원의 총판 배송 불만은 대시보드에서 교재개발팀으로 배정돼 있어 그대로 집계했습니다.</div>
+  </div>
+  <div class="card">
+    <h3>주제별 (이번 기간 16건)</h3>
+    <div class="bar-row"><span>NELT·성취TEST 개선</span><div class="bar"><i style="width:100%"></i></div><span class="val">5 · 31%</span></div>
+    <div class="bar-row"><span>교재 라인업·레벨 구성</span><div class="bar"><i style="width:80%"></i></div><span class="val">4 · 25%</span></div>
+    <div class="bar-row"><span>문문출 오류·이용</span><div class="bar"><i style="width:60%"></i></div><span class="val">3 · 19%</span></div>
+    <div class="bar-row"><span>교재 운영·교사용 자료</span><div class="bar"><i style="width:40%"></i></div><span class="val">2 · 13%</span></div>
+    <div class="bar-row"><span>총판·견본</span><div class="bar amber"><i style="width:40%"></i></div><span class="val">2 · 13%</span></div>
+    <div class="note">NELT·성취TEST 개선은 응시 절차 간소화, 상위권 측정 상한, 결과 기반 교재 추천, 통합 서비스, 성취TEST 해설입니다. 교재 라인업·레벨 구성은 중학생용 수능형 교재 2건과 리드잇 70·레벨 배치 2건입니다. 교재 운영·교사용 자료는 개정 주기 부담과 능률VOCA 교사용 자료 구성입니다. 총판·견본은 벨웨더영어학원, 캐리잉글리시의 항목입니다.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>이번 기간 VOC 16건</h3>
+  <table>
+    <tr><th style="width:22%">학원 (방문일, 건수)</th><th>VOC (담당 팀)</th></tr>
+    <tr><td>캐리잉글리시<br><span style="color:var(--sub)">12/15 · 3건</span></td><td>리드잇 60·80·120 사이 70 레벨 출간 문의(교재개발, 답변 완료: 개발 계획 없음, 70 words인 Easy Link 6을 대체 교재로 안내) · 리드잇과 링크 시리즈 병행 시 레벨 배치표 요청(교재개발, 답변 완료: Easy Link 4~6 다음에 리드잇 80 배치 권장, 단계별 순서 안내) · 리드잇 진열용 교사용 견본 요청(영업)</td></tr>
+    <tr><td>더나눔영어<br><span style="color:var(--sub)">12/15 · 2건</span></td><td>문문출 같은 시험지(50문항) 안에서 같은 문제가 중복 출제됨 · 성취TEST 해설 요청: 개별진도 수업에서 학생에게 설명할 시간이 부족함(이상 서비스기획)</td></tr>
+    <tr><td>달리잉글리시<br><span style="color:var(--sub)">12/16 · 1건</span></td><td>문문출 같은 시험지 안 중복 문항, 무료 출제 횟수 소진 후 추가 이용 방안 문의(서비스기획)</td></tr>
+    <tr><td>리체움교육미래관학원<br><span style="color:var(--sub)">12/16 · 1건</span></td><td>문문출·성취TEST·NELT 통합 서비스와 학생별 학습이력 축적 희망(조건부 학생당 과금도 가능), 중학생 수준 수능식 모의평가, NELT 신규 등록·반 수정·응시 지정 간소화(서비스기획)</td></tr>
+    <tr><td>탑스타영어교습소<br><span style="color:var(--sub)">12/10 · 1건</span></td><td>NELT 신규 학생 등록·반 등록·응시생 지정 절차가 복잡해 등록 후 바로 응시할 수 있도록 개선 요청(서비스기획)</td></tr>
+    <tr><td>로엔스쿨학원<br><span style="color:var(--sub)">12/10 · 1건</span></td><td>NELT 상위권 초등학생이 평가 상한에 걸려 실력 차이를 확인하기 어려움, 측정 범위 확대 요청(서비스기획)</td></tr>
+    <tr><td>포레스트영어학원<br><span style="color:var(--sub)">12/10 · 1건</span></td><td>NELT 레벨 진단이 신규 상담에 유용, 결과에 맞춘 수준별 교재 추천 희망(서비스기획)</td></tr>
+    <tr><td>레지나잉글리쉬클리닉학원<br><span style="color:var(--sub)">12/16 · 1건</span></td><td>문문출 무료 체험 범위와 유료 가격 문의, 베이직 플랜 월 30회·회당 50문항, 2개월 무료 체험 후 정식 요금제 오픈 예정으로 안내(서비스기획)</td></tr>
+    <tr><td>에이펙스잉글리쉬<br><span style="color:var(--sub)">12/14 · 1건</span></td><td>중등 상위반에 수능형 지문을 일찍 접하게 하고 싶은데 난이도 맞는 교재 찾기가 어려움, 처음수능 SYNC 소개(교재개발)</td></tr>
+    <tr><td>프라임영어학원<br><span style="color:var(--sub)">12/15 · 1건</span></td><td>덕양구는 중3부터 고등식 어법 문제가 나와 중학생용 수능형 교재가 꼭 필요함(교재개발)</td></tr>
+    <tr><td>위클에듀학원<br><span style="color:var(--sub)">12/10 · 1건</span></td><td>바뀌는 내용에 비해 개정판이 자주 나와 학생 교재를 다시 맞춰야 하는 부담(교재개발)</td></tr>
+    <tr><td>소신영어학원<br><span style="color:var(--sub)">12/16 · 1건</span></td><td>능률VOCA 시리즈의 교사용 제공 자료 구성이 권마다 달라 수업 준비가 불편함(교재개발)</td></tr>
+    <tr><td>벨웨더영어학원<br><span style="color:var(--sub)">12/16 · 1건</span></td><td>총판 올북스는 인터넷 주문·택배라 너무 오래 걸림, 쎄듀·YBM 담당자의 빠른 대응과 비교됨, 파주 네모의꿈 지사 안내(교재개발)</td></tr>
+  </table>
+</div>
+
+<!-- 3. 핵심 인사이트 -->
+<h2>3. 핵심 인사이트</h2>
+
+<div class="card">
+  <h3><span class="tag t-blue">기능</span>문법 문제 출제 서비스(문문출): 유료 이용 의향과 오류 제보가 함께 나옴</h3>
+  <ul>
+    <li><b>유료 전환 대기:</b> 달리잉글리시는 무료 제공분을 2주 만에 소진하고 유료 결제를 시도했지만 결제가 되지 않아 정식 이용 시기를 문의했습니다. 초6 한 반은 문문출을 쓸 계획으로 다음 교재 구입 안내를 미뤘다고 합니다. 에이클래스영어학원은 직접 써 본 뒤 여러 문법항목을 조합하는 기능을 높게 평가했고, 연 12만원·월 30회는 비싸지 않다며 <b>내신 기간 집중 사용을 위한 미사용 횟수 이월</b>을 요청했습니다.</li>
+    <li><b>가격·조건 문의:</b> 몬스터영어학원은 첫 시연에서 직접 제작하는 시간을 생각하면 연 12만원은 경쟁력이 있다고 봤지만, 소규모 공부방은 추가 비용이 부담일 수 있다고 했습니다. 레지나잉글리쉬클리닉, 위클에듀학원은 유료 여부와 가격을, 프라임영어학원은 출판사별 교과서 지원 범위를 물었습니다.</li>
+    <li><b>오류:</b> 더나눔영어와 달리잉글리시가 <b>같은 시험지 안에서 같은 문항이 중복 출제</b>된다고 제보했습니다.</li>
+    <li><b>필요성 낮음:</b> 솔리드베이스(자체 프린트 위주), 이태윤영어중국어학원·대치프라임영어교습소(교수지원 서비스를 거의 쓰지 않음), 등촌리드앤톡(AI 생성물도 검수·편집 부담이 커서, 추가 업무가 생기는지가 중요), 리체움(교재 반복 학습으로 문제뱅크 이용 감소).</li>
+  </ul>
+  <div class="so"><b>시사점</b> · 문문출 언급은 12/14주(3일) 43%로 계속 늘었습니다. 무료분을 다 쓴 학원이 결제 경로가 없어 이용이 끊기는 상황이 생겼으므로 <b>정식 요금제 오픈 시점과 그 전까지의 이용 방안 안내</b>가 필요합니다. 중복 문항 오류는 유료 전환 전에 확인해야 합니다.</div>
+</div>
+
+<div class="card">
+  <h3><span class="tag t-blue">기능</span>NELT·성취TEST 운영과 사용성</h3>
+  <ul>
+    <li><b>응시 절차 간소화:</b> 탑스타영어교습소, 리체움교육미래관학원은 신규 학생 등록·반 배정·응시 지정 단계를 줄여 달라고 했고, 밀리에듀영어학원도 상담반에서 재원반으로 옮기는 기능이 복잡하다고 했습니다.</li>
+    <li><b>측정·활용:</b> 로엔스쿨학원은 상위권 초등학생의 측정 상한 확대를, 포레스트영어학원은 결과에 맞춘 교재 추천을, 리체움은 문문출·성취TEST·NELT 통합과 학생별 학습이력 축적을 제안했습니다.</li>
+    <li><b>상담·구매 단위:</b> 유니스영어공부방은 성적표 해석 교육을 요청했고, 30회(10만원) 단위가 기한 안에 다 쓰기 어렵다고 했습니다. 리딩트리영어교습소도 NELT 상담 숙련도가 낮아 추가 안내를 했습니다. 캐리잉글리시는 NELT가 아이들을 힘들게 하는 것 같아 쓰고 싶지 않다고 했습니다.</li>
+    <li><b>성취TEST:</b> 더나눔영어는 해설을 요청했습니다. 유니스·리딩트리·밀리에듀는 성취TEST를 처음 소개받고 체험을 지원받기로 했고, 자주 쓰지 않는 서비스는 다시 배워야 하는 부담이 있다는 의견도 있었습니다.</li>
+  </ul>
+  <div class="so"><b>시사점</b> · 응시 절차 복잡성은 이번 기간 3곳에서 같은 내용으로 나와 반복 이슈가 됐습니다. 소규모 공부방·교습소에서는 기능 추가보다 등록·상담 같은 운영 부담을 줄이는 안내가 이용 지속에 영향을 줍니다.</div>
+</div>
+
+<div class="card">
+  <h3><span class="tag t-green">기회</span>그래머인사이드 개정판·처음수능 SYNC 반응</h3>
+  <table>
+    <tr><th style="width:24%">학원</th><th>내용</th></tr>
+    <tr><td>트레져스영어학원 · 듀크영어학원 · 잇츠잉글리쉬<br><span style="color:var(--sub)">강서 · 광주 서구</span></td><td>그래머인사이드 구판·개정판을 쓰던 학원으로 개정판 전환이 자연스럽다는 반응. 듀크는 개정 사실을 몰랐고, 수능 SYNC 라인업·커리큘럼을 좋게 평가해 기존 수능 교재와 비교 후 추가 채택 예정. 트레져스는 SYNC 라인업이 직관적이고 최신 유형을 반영했다며 우호적으로 검토</td></tr>
+    <tr><td>프라임영어학원 · 에이펙스잉글리쉬 · 리체움교육미래관학원<br><span style="color:var(--sub)">고양</span></td><td>중3부터 고등식 어법 문제가 나와 <b>중학생용 수능형 교재·모의평가 수요</b>. 프라임은 그래머인사이드 개정판 설명이 한눈에 들어온다고 칭찬</td></tr>
+    <tr><td>블레스영어학원 · 올바른영어교습소 · 더굿멘토 영어 · 유에이블영어교습소<br><span style="color:var(--sub)">광주 서구 · 강서</span></td><td>블레스: 처음수능 SYNC 내년 신학기 채택 검토. 올바른: 그래머인사이드 디자인·도식화 개편 긍정, DECODE 기본 난이도 문의, 리딩인사이드 절판 여부 문의. 더굿멘토: 개정 샘플이 좋아 보여 검토 의사. 유에이블: 개정 요소 설명 후 긍정적이나 타사 문법 교재에 익숙해 검토 단계</td></tr>
+  </table>
+  <div class="note">위클에듀학원은 "바뀌는 내용에 비해 개정이 잦다"고 했고, 지난 기간 올더베스트학원·프라임영어교습소의 개정 주기 의견과 같은 흐름입니다. 루체스영어교습소는 능률 교재가 타사보다 아카데믹해 학원 강의 편의성이 아쉽다고 했습니다.</div>
+  <div class="so"><b>시사점</b> · 그래머인사이드 구판 사용 학원은 개정판 전환 가능성이 높고, 일부는 개정 사실을 모르고 있었습니다. 고양 덕양 지역은 내신에 고등식 어법 문제가 일찍 나와 <b>처음수능 SYNC를 중학생 상위반용으로 제안</b>할 여지가 큽니다.</div>
+</div>
+
+<div class="card">
+  <h3><span class="tag t-amber">영업</span>총판 공급 속도·견본·교사용 자료</h3>
+  <ul>
+    <li><b>공급 속도:</b> 벨웨더영어학원은 총판 올북스의 인터넷 주문·택배 배송이 너무 오래 걸린다며, 담당자가 바로 챙겨 주는 쎄듀·YBM과 비교된다고 했습니다. 교사용 교재를 받기 어려워 선생님들이 직접 사서 쓰고 있었고, 파주 지사 네모의꿈을 안내했습니다.</li>
+    <li><b>견본:</b> 캐리잉글리시는 총판 이모아가 견본을 주지 않아 중고등 교재는 견본을 잘 챙겨 주는 가람교육으로 옮겼다고 했습니다. 탑스타영어교습소는 타사 견본을 직접 비교해 쓰는데 능률 견본 지원이 부족하다고 했습니다.</li>
+    <li><b>교사용 자료:</b> 소신영어학원은 능률VOCA 교사용 자료 구성이 권마다 다르다고 했고, 위클에듀학원은 개정판 교사용 교재가 있는 줄 몰라 방문 때 전달했습니다.</li>
+  </ul>
+  <div class="so"><b>시사점</b> · 교재 자체보다 총판 응대 속도와 견본·교사용 교재 수급이 타사와 비교되는 지점으로 나왔습니다. 방문 69건 중 83%가 지사 거래를 하지 않는 학원이라, 지역 지사 연결 안내를 함께 챙길 필요가 있습니다.</div>
+</div>
+
+<div class="card">
+  <h3><span class="tag t-purple">동향</span>자체 제작·AI 활용</h3>
+  <ul>
+    <li><b>자체 교재 중심:</b> 대치레몬학원(원장 개발 어휘·지문 분석 교재, 견본 수령 원치 않음), 더문영어학원·영어의품격학원·레지나잉글리쉬클리닉(자체 교재 메인, 올해 비중 증가), 혜윰국어영어전문학원(자체 어휘집·변형 문제집 활용 시작).</li>
+    <li><b>AI 활용:</b> 몬스터영어학원은 AI로 문항과 설명 자료를 만들어 시험지로 출력하는 시스템을 제작 중이고, 리체움은 지역·학교별 내신 콘텐츠를 원장이 AI로 만듭니다. 에이팩영어교습소도 AI를 통한 자체 교재 제작에 관심이 많았습니다. 반면 등촌리드앤톡은 AI 생성물의 검수·편집이 오히려 부담이라고 했습니다.</li>
+  </ul>
+  <div class="so"><b>시사점</b> · 자체 제작 학원에는 교재 전체 교체보다 방학 특강·보조 교재(GI, SYNC, 보카)와 검증된 문항(문문출)을 제안하는 방식이 맞습니다.</div>
+</div>
+
+<div class="card">
+  <h3>지난 분석 이슈 추적 (방문기록 본문 키워드, 괄호는 해당 주 방문기록 대비 비중)</h3>
+  <table>
+    <tr><th>항목</th><th class="c">11/2주 (120건)</th><th class="c">11/9주 (135건)</th><th class="c">11/16주 (194건)</th><th class="c">11/23주 (51건)</th><th class="c">11/30주 (50건)</th><th class="c">12/7주 (86건)</th><th class="c">12/14주 (3일, 46건)</th></tr>
+    <tr><td>문문출(문법 문제 출제 서비스) 언급</td><td class="c">0 (0%)</td><td class="c">0 (0%)</td><td class="c">2 (1%)</td><td class="c">11 (22%)</td><td class="c">13 (26%)</td><td class="c">27 (31%)</td><td class="c">20 (43%)</td></tr>
+    <tr><td>DECODE 언급</td><td class="c">16 (13%)</td><td class="c">31 (23%)</td><td class="c">64 (33%)</td><td class="c">13 (25%)</td><td class="c">7 (14%)</td><td class="c">16 (19%)</td><td class="c">9 (20%)</td></tr>
+    <tr><td>AI 활용 언급</td><td class="c">14 (12%)</td><td class="c">18 (13%)</td><td class="c">15 (8%)</td><td class="c">13 (25%)</td><td class="c">12 (24%)</td><td class="c">13 (15%)</td><td class="c">9 (20%)</td></tr>
+    <tr><td>쎄듀·천일문 언급</td><td class="c">26 (22%)</td><td class="c">21 (16%)</td><td class="c">51 (26%)</td><td class="c">10 (20%)</td><td class="c">6 (12%)</td><td class="c">24 (28%)</td><td class="c">8 (17%)</td></tr>
+    <tr><td>해커스 언급</td><td class="c">5 (4%)</td><td class="c">6 (4%)</td><td class="c">20 (10%)</td><td class="c">2 (4%)</td><td class="c">6 (12%)</td><td class="c">9 (10%)</td><td class="c">1 (2%)</td></tr>
+    <tr><td>자체 교재·제작 언급</td><td class="c">28 (23%)</td><td class="c">29 (21%)</td><td class="c">26 (13%)</td><td class="c">14 (27%)</td><td class="c">14 (28%)</td><td class="c">14 (16%)</td><td class="c">12 (26%)</td></tr>
+    <tr><td>Quick Quiz 언급</td><td class="c">23 (19%)</td><td class="c">8 (6%)</td><td class="c">6 (3%)</td><td class="c">1 (2%)</td><td class="c">0 (0%)</td><td class="c">6 (7%)</td><td class="c">4 (9%)</td></tr>
+    <tr><td>NELT 언급</td><td class="c">18 (15%)</td><td class="c">27 (20%)</td><td class="c">19 (10%)</td><td class="c">13 (25%)</td><td class="c">13 (26%)</td><td class="c">11 (13%)</td><td class="c">10 (22%)</td></tr>
+    <tr><td>성취TEST 언급</td><td class="c">16 (13%)</td><td class="c">23 (17%)</td><td class="c">14 (7%)</td><td class="c">10 (20%)</td><td class="c">7 (14%)</td><td class="c">9 (10%)</td><td class="c">9 (20%)</td></tr>
+    <tr><td>SYNC 언급</td><td class="c">61 (51%)</td><td class="c">67 (50%)</td><td class="c">102 (53%)</td><td class="c">37 (73%)</td><td class="c">23 (46%)</td><td class="c">35 (41%)</td><td class="c">22 (48%)</td></tr>
+    <tr><td>견본·샘플 언급</td><td class="c">62 (52%)</td><td class="c">59 (44%)</td><td class="c">70 (36%)</td><td class="c">20 (39%)</td><td class="c">14 (28%)</td><td class="c">27 (31%)</td><td class="c">13 (28%)</td></tr>
+    <tr><td>연구용·교사용 교재 언급</td><td class="c">12 (10%)</td><td class="c">4 (3%)</td><td class="c">19 (10%)</td><td class="c">3 (6%)</td><td class="c">8 (16%)</td><td class="c">11 (13%)</td><td class="c">4 (9%)</td></tr>
+    <tr><td>공급 불안(수급·품절·절판) 언급</td><td class="c">3 (3%)</td><td class="c">5 (4%)</td><td class="c">5 (3%)</td><td class="c">0 (0%)</td><td class="c">1 (2%)</td><td class="c">9 (10%)</td><td class="c">3 (7%)</td></tr>
+    <tr><td>휴대폰 수거·제한 언급</td><td class="c">5 (4%)</td><td class="c">2 (1%)</td><td class="c">0 (0%)</td><td class="c">0 (0%)</td><td class="c">0 (0%)</td><td class="c">2 (2%)</td><td class="c">0 (0%)</td></tr>
+    <tr><td>지사 거래 안 함</td><td class="c">92 (77%)</td><td class="c">95 (70%)</td><td class="c">116 (60%)</td><td class="c">23 (45%)</td><td class="c">49 (98%)</td><td class="c">67 (78%)</td><td class="c">38 (83%)</td></tr>
+    <tr><td>VOC 답변 요청·답변 완료</td><td class="c" colspan="7">12/15 방문분 2건 / 2건 (캐리잉글리시, 12/16 Slack 발송·답변 완료) · 그 외 전 기간 '공유됨' 상태</td></tr>
+  </table>
+  <div class="note">소급 입력이 반영되어 지난 분석의 주차별 수치와 일부 다릅니다. 주차는 월~일 기준이며 12/7주는 12/7~12/11 방문분 전체, 12/14주는 12/14~12/16 3일 치입니다. 12/14주는 수원 영통(17건)·고양·강서의 첫 방문 학원이 많아 지사 거래 안 함 비중이 높게 나옵니다.</div>
+</div>
+
+<div class="card">
+  <h3>비고 · 직영영업팀 근태 (12/10~12/16)</h3>
+  <table>
+    <tr><th style="width:16%">일자</th><th class="c">외근</th><th>외근 인원 (지역)</th><th>연차·특이사항</th></tr>
+    <tr><td>12/10(목)</td><td class="c">5명</td><td>김영일(영등포), 김현준·박예슬(안양 평촌), 신지영(고양 파주), 이종헌(양천 목동)</td><td>-</td></tr>
+    <tr><td>12/11(금)</td><td class="c">3명</td><td>김현준·박예슬(안양 평촌), 이종헌(양천 목동)</td><td>연차: 김영일, 신지영 / 팀장 학원 면담(강동 크리에잇 외 1곳)</td></tr>
+    <tr><td>12/14(월)</td><td class="c">5명</td><td>김영일(도봉), 김현준·박예슬(수원 영통), 신지영(고양 파주), 이종헌(강서 양천)</td><td>-</td></tr>
+    <tr><td>12/15(화)</td><td class="c">5명</td><td>김영일(남양주), 김현준·박예슬(수원 영통), 신지영(고양 파주), 이종헌(강서 양천)</td><td>-</td></tr>
+    <tr><td>12/16(수)</td><td class="c">5명</td><td>김영일(고양 일산), 김현준·박예슬(수원 영통), 신지영(고양 파주), 이종헌(강서 양천)</td><td>-</td></tr>
+  </table>
+  <div class="note">외근 23인일, 연차 2인일입니다. 이번 기간 방문 69건 중 직영영업팀은 66건(나머지 3건은 채널영업팀 광주 출장)으로, 외근일 기준 1인 하루 2.9건입니다. 김현준·박예슬은 2인 1조로 같은 지역을 방문합니다. 차주 연차: 김동범 12/17~18, 김영일·신지영 12/18.</div>
+</div>
+
+<footer>
+  작성 기준: GI SYNC 영업관리 대시보드 '운영 현황판', '학원 VOC 목록', '사업팀 VOC 공유' 화면, 방문기록 1,230건(2026.12.17 조회). 이번 분석 기간(12/10~12/16) 방문기록 69건과, 같은 기간 대시보드 학원 VOC 목록에 등록된 VOC 16건을 기준으로 집계했습니다. 영업자별 현황은 제외했습니다. 학원명이 포함된 내부 자료이므로 외부 공유 시 주의가 필요합니다.
+</footer>
+
+
+
+</div>
+
+<div class="ed-bar" id="edBar" aria-label="수정 도구">
+  <span class="st" id="edState" hidden></span>
+  <div class="grp g-edit">
+    <button type="button" id="edReset">원본으로 되돌리기</button>
+    <button type="button" class="save" id="edSave" disabled>저장 (모두에게 반영)</button>
+  </div>
+  <button type="button" class="main" id="edToggle" aria-pressed="false">수정하기</button>
+</div>
+<script>
+{
+  const API='/api/edits';
+  const SEL=['header h1','header .meta','.summary h3','.summary li','body > .wrap > h2','.card > h3','.card .note','.card .so','.card li','.card td:not(.c)','footer'];
+  const SKIP='.kpi, .bar-row, .stack, .ed-bar, .ed-guide';
+  const REV=document.documentElement.dataset.rev||'r0';
+  const $=id=>document.getElementById(id);
+  const bar=$('edBar'),st=$('edState'),tg=$('edToggle'),sv=$('edSave'),rs=$('edReset');
+  const ALLOW=['B','STRONG','BR','SPAN','I'];
+  function clean(html){
+    const t=document.createElement('template');t.innerHTML=html;
+    (function walk(n){[...n.childNodes].forEach(c=>{
+      if(c.nodeType===1){
+        if(!ALLOW.includes(c.tagName)){c.replaceWith(document.createTextNode(c.textContent));return}
+        [...c.attributes].forEach(a=>{if(a.name!=='class'&&!(a.name==='style'&&a.value==='color:var(--sub)'))c.removeAttribute(a.name)});
+        walk(c);
+      }else if(c.nodeType!==3)c.remove();
+    })})(t.content);
+    return t.innerHTML;
+  }
+  const els=[];
+  document.querySelectorAll(SEL.join(',')).forEach(el=>{
+    if(el.closest(SKIP)||el.querySelector('.bar-row, .stack'))return;
+    if(els.some(p=>p.contains(el)))return;
+    els.push(el);
+  });
+  els.forEach((el,i)=>{el.dataset.eid='e'+i;el.dataset.orig=el.innerHTML;el.dataset.base=el.innerHTML});
+
+  // ---- 표 편집 (행 위·아래 이동, 행 삭제, 표 삭제) ----
+  const tables=[...document.querySelectorAll('.wrap table')].filter(t=>!t.closest(SKIP));
+  const dataRows=t=>[...t.rows].filter(r=>!r.querySelector('th'));
+  tables.forEach((t,ti)=>{t.dataset.tid=ti;dataRows(t).forEach((r,ri)=>r.dataset.ri=ri)});
+  const layOf=ti=>{const t=tables[ti],rs=dataRows(t);return JSON.stringify({o:rs.map(r=>+r.dataset.ri),d:rs.filter(r=>r.classList.contains('ed-del')).map(r=>+r.dataset.ri),x:t.classList.contains('ed-del')?1:0})};
+  function applyLay(ti,s){
+    let L;try{L=JSON.parse(s)}catch(e){return}
+    const t=tables[ti];if(!t)return;const rs=dataRows(t);if(!rs.length&&!L.x)return;
+    const by={};rs.forEach(r=>by[r.dataset.ri]=r);
+    if(rs.length){const par=rs[0].parentNode;(L.o||[]).forEach(i=>{if(by[i])par.appendChild(by[i])})}
+    rs.forEach(r=>r.classList.toggle('ed-del',(L.d||[]).includes(+r.dataset.ri)));
+    t.classList.toggle('ed-del',!!L.x);
+  }
+  const layOrig=tables.map((t,ti)=>layOf(ti)),layBase=layOrig.slice();
+  function markEmpty(){
+    tables.forEach(t=>{
+      dataRows(t).forEach(r=>r.classList.toggle('ed-empty',[...r.cells].every(c=>!c.textContent.trim())));
+      const left=dataRows(t).filter(r=>!r.classList.contains('ed-del')&&!r.classList.contains('ed-empty'));
+      t.classList.toggle('ed-gone',dataRows(t).length>0&&!left.length);
+    });
+    els.forEach(el=>{if(el.tagName!=='TD')el.classList.toggle('ed-empty',!el.textContent.trim())});
+  }
+  const rb=document.createElement('div');rb.className='ed-rowbar';
+  rb.innerHTML='<button type="button" data-a="up" title="위로 이동">↑</button><button type="button" data-a="down" title="아래로 이동">↓</button><button type="button" data-a="del" class="warn">행 삭제</button><button type="button" data-a="tdel" class="warn">표 삭제</button>';
+  document.body.appendChild(rb);
+  let curRow=null;
+  function placeBar(r){
+    if(curRow)curRow.classList.remove('ed-cur');curRow=r;r.classList.add('ed-cur');rb.classList.add('on');
+    const t=r.closest('table'),rs=dataRows(t),i=rs.indexOf(r);
+    rb.querySelector('[data-a=up]').disabled=i<=0;rb.querySelector('[data-a=down]').disabled=i>=rs.length-1;
+    rb.querySelector('[data-a=del]').textContent=r.classList.contains('ed-del')?'행 복원':'행 삭제';
+    rb.querySelector('[data-a=tdel]').textContent=t.classList.contains('ed-del')?'표 복원':'표 삭제';
+    const b=r.getBoundingClientRect(),w=rb.offsetWidth||230;
+    let left=b.right+8,top=b.top+b.height/2-19;
+    if(left+w>innerWidth-8){left=b.left-w-8;if(left<8){left=b.right-w;top=b.top-42}}
+    rb.style.left=(scrollX+Math.max(8,left))+'px';rb.style.top=(scrollY+top)+'px';
+  }
+  function hideBar(){rb.classList.remove('on');if(curRow)curRow.classList.remove('ed-cur');curRow=null}
+  const editing=()=>document.body.classList.contains('editing');
+  document.addEventListener('mouseover',e=>{if(!editing())return;const r=e.target.closest('tr[data-ri]');if(r&&r!==curRow)placeBar(r)});
+  document.addEventListener('focusin',e=>{if(!editing())return;const r=e.target.closest('tr[data-ri]');if(r)placeBar(r)});
+  window.addEventListener('scroll',()=>{if(curRow&&editing())placeBar(curRow)},{passive:true});
+  rb.addEventListener('mousedown',e=>e.preventDefault());
+  rb.addEventListener('click',e=>{
+    const a=e.target.closest('button')?.dataset.a;if(!a||!curRow)return;
+    const r=curRow,t=r.closest('table'),rs=dataRows(t),i=rs.indexOf(r);
+    if(a==='up'&&i>0)rs[i-1].before(r);
+    if(a==='down'&&i<rs.length-1)rs[i+1].after(r);
+    if(a==='del')r.classList.toggle('ed-del');
+    if(a==='tdel')t.classList.toggle('ed-del');
+    refresh();placeBar(r);
+  });
+  const guide=document.createElement('div');guide.className='ed-guide';
+  guide.textContent='수정 모드입니다. 점선 상자 안의 글을 눌러 고친 뒤 "저장"을 누르면 이 링크를 보는 모든 사람에게 바로 반영됩니다. (Ctrl+S로도 저장) 표의 행에 마우스를 올리면 위·아래 이동, 행 삭제, 표 삭제 버튼이 나옵니다. 내용을 모두 지운 칸·행은 저장 후 화면에서 사라집니다.';
+  document.querySelector('.wrap').prepend(guide);
+  const last=document.createElement('div');last.className='ed-last';
+  document.querySelector('header').appendChild(last);
+  function say(t,err){st.hidden=!t;st.textContent=t||'';st.classList.toggle('err',!!err)}
+  function showMeta(m){if(m&&m.at){const d=new Date(m.at),p=n=>String(n).padStart(2,'0');last.textContent='마지막 수정 '+(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())+(m.by?' · '+m.by:'')}}
+  let online=true,why='';
+  async function load(){
+    if(location.protocol==='file:'){online=false;why='PC에서 파일을 바로 열었습니다. GitHub에 올린 뒤 Vercel 링크로 열면 수정할 수 있습니다';return}
+    try{
+      const r=await fetch(API+'?rev='+encodeURIComponent(REV),{cache:'no-store'});
+      if(r.status===404){online=false;why='api 폴더(api/edits.js)가 GitHub에 올라가지 않았습니다';return}
+      if(r.status===503){online=false;why='Vercel에 저장소(Upstash Redis)가 아직 연결되지 않았습니다';return}
+      if(!r.ok){online=false;why='저장 서버에 연결할 수 없습니다';return}
+      const j=await r.json();
+      Object.entries(j.edits||{}).forEach(([id,html])=>{if(/^L\d+$/.test(id)){const ti=+id.slice(1);applyLay(ti,html);if(tables[ti])layBase[ti]=layOf(ti);return}const el=document.querySelector('[data-eid="'+id+'"]');if(el){el.innerHTML=clean(html);el.dataset.base=el.innerHTML}});
+      markEmpty();
+      showMeta(j.meta);
+    }catch(e){online=false;why='저장 서버에 연결할 수 없습니다'}
+  }
+  markEmpty();
+  load();
+  const dirty=()=>els.filter(el=>el.innerHTML!==el.dataset.base);
+  const dirtyT=()=>tables.map((t,ti)=>ti).filter(ti=>layOf(ti)!==layBase[ti]);
+  function refresh(){const d=dirty().length+dirtyT().length;els.forEach(el=>el.classList.toggle('dirty',el.innerHTML!==el.dataset.base));markEmpty();sv.disabled=!d;say(d?'저장 안 한 수정 '+d+'곳':'수정 중')}
+  function setEdit(on){
+    document.body.classList.toggle('editing',on);bar.classList.remove('ask');
+    tg.textContent=on?'수정 끝내기':'수정하기';tg.setAttribute('aria-pressed',on);
+    els.forEach(el=>{if(on){el.contentEditable='true';el.spellcheck=false}else el.removeAttribute('contenteditable')});
+    if(on)refresh();else{say('');hideBar();markEmpty()}
+  }
+  tg.addEventListener('click',()=>{
+    if(document.body.classList.contains('editing')){
+      if((dirty().length||dirtyT().length)&&tg.dataset.ask!=='1'){tg.dataset.ask='1';say('저장 안 한 수정이 있습니다. 한 번 더 누르면 버리고 끝냅니다',true);setTimeout(()=>delete tg.dataset.ask,3000);return}
+      delete tg.dataset.ask;dirty().forEach(el=>el.innerHTML=el.dataset.base);dirtyT().forEach(ti=>applyLay(ti,layBase[ti]));setEdit(false);return;
+    }
+    if(!online){say(why||'저장 서버에 연결할 수 없습니다',true);return}
+    setEdit(true);
+  });
+  async function save(){
+    const d=dirty(),dt=dirtyT();if(!d.length&&!dt.length)return;
+    const changes={};d.forEach(el=>{const v=clean(el.innerHTML);changes[el.dataset.eid]=(v===el.dataset.orig)?null:v});
+    dt.forEach(ti=>{const v=layOf(ti);changes['L'+ti]=(v===layOrig[ti])?null:v});
+    sv.disabled=true;say('저장 중…');
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:REV,changes})});
+      if(!r.ok)throw new Error('저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요');
+      const j=await r.json();
+      d.forEach(el=>{el.innerHTML=clean(el.innerHTML);el.dataset.base=el.innerHTML});dt.forEach(ti=>layBase[ti]=layOf(ti));
+      showMeta(j.meta);refresh();say('저장됨 · 모두에게 반영되었습니다');
+    }catch(e){sv.disabled=false;say(e.message,true)}
+  }
+  sv.addEventListener('click',save);
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&document.body.classList.contains('editing')){e.preventDefault();save()}});
+  rs.addEventListener('click',async()=>{
+    if(rs.dataset.ask!=='1'){rs.dataset.ask='1';rs.textContent='한 번 더 누르면 원본으로';setTimeout(()=>{delete rs.dataset.ask;rs.textContent='원본으로 되돌리기'},3000);return}
+    delete rs.dataset.ask;rs.textContent='원본으로 되돌리기';say('되돌리는 중…');
+    try{const r=await fetch(API+'?rev='+encodeURIComponent(REV),{method:'DELETE'});if(!r.ok)throw 0;
+      say('원본으로 되돌렸습니다 · 모두에게 반영');setTimeout(()=>location.reload(),600);}
+    catch(e){say('되돌리지 못했습니다',true)}
+  });
+  els.forEach(el=>{
+    el.addEventListener('input',refresh);
+    el.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&el.tagName!=='TD'){e.preventDefault();el.blur()}});
+  });
+  window.addEventListener('beforeunload',e=>{if(document.body.classList.contains('editing')&&(dirty().length||dirtyT().length)){e.preventDefault();e.returnValue=''}});
+}
+</script>
+</body>
+</html>
