@@ -26,7 +26,7 @@ function bossSnap(visits,upto){
  return{n:L.length,ac:last.size,re:L.length-last.size,need,gi:cnt("gi"),su:cnt("su")};
 }
 function bossStats(visits,voc,noteOf,from,to){
- const pf=bAdd(from,-7),pt=bAdd(from,-1);
+ const len=Math.max(1,Math.round((bD(to)-bD(from))/864e5)+1);const pf=bAdd(from,-len),pt=bAdd(from,-1);
  const now=bossSnap(visits,to),prev=bossSnap(visits,pt);
  const P=visits.filter(v=>v.d>=from&&v.d<=to);
  const first=new Map();visits.slice().sort((a,b)=>a.d<b.d?-1:1).forEach(v=>{const k=bKey(v);if(!first.has(k))first.set(k,v);});
@@ -37,14 +37,14 @@ function bossStats(visits,voc,noteOf,from,to){
  const byTeam=L=>B_TEAMS.map(t=>[t,L.filter(v=>v.team===t).length]);
  const topics={};W.forEach(v=>{const k=v.type==="칭찬"?"칭찬":(v.topic||"기타");(topics[k]=topics[k]||[]).push(v);});
  const topicRows=Object.entries(topics).map(([k,L])=>[k,L.length,acs(L)]).sort((a,b)=>b[1]-a[1]);
- const weeks=[];for(let i=7;i>=0;i--){const s=bAdd(from,-7*i),e=bAdd(to,-7*i);const vv=visits.filter(v=>v.d>=s&&v.d<=e),cc=voc.filter(v=>v.d>=s&&v.d<=e);weeks.push({s,e,n:vv.length,note:vv.filter(v=>(noteOf(v)||"").trim()).length,voc:cc.length,ac:acs(cc)});}
- const back=voc.filter(v=>v.d>=bAdd(from,-28)&&v.d<=pt&&v.type!=="칭찬");
+ const weeks=[];for(let i=7;i>=0;i--){const s=bAdd(from,-len*i),e=bAdd(to,-len*i);const vv=visits.filter(v=>v.d>=s&&v.d<=e),cc=voc.filter(v=>v.d>=s&&v.d<=e);weeks.push({s,e,n:vv.length,note:vv.filter(v=>(noteOf(v)||"").trim()).length,voc:cc.length,ac:acs(cc)});}
+ const back=voc.filter(v=>v.d>=bAdd(from,-len*4)&&v.d<=pt&&v.type!=="칭찬");
  const repeat=topicRows.filter(r=>r[0]!=="칭찬"&&r[0]!=="기타").map(([k,n,a])=>{const b=back.filter(v=>(v.topic||"기타")===k);return{k,n,a,pn:b.length,pa:acs(b)};}).filter(r=>r.a>=2||r.pn>0);
  const groups=new Map();W.forEach(v=>{if(!groups.has(v.ac))groups.set(v.ac,[]);groups.get(v.ac).push(v);});
  const list=[...groups.entries()].sort((a,b)=>b[1].length-a[1].length||(a[1][0].d<b[1][0].d?1:-1));
  const reg={};P.forEach(v=>{const k=v.region||"미입력";reg[k]=(reg[k]||0)+1;});
  const rates=P.map(v=>v.rate).filter(r=>r!=null&&r!=="").map(Number);
- return{from,to,pf,pt,now,prev,P,newV,newGi:split(newV,"gi"),newSu:split(newV,"su"),W,Wp,wAc:acs(W),wpAc:acs(Wp),praise:W.filter(v=>v.type==="칭찬").length,team:byTeam(W),teamP:byTeam(Wp),topicRows,weeks,repeat,list,
+ return{from,to,len,wk:len===7&&bD(from).getDay()===4,pf,pt,now,prev,P,newV,newGi:split(newV,"gi"),newSu:split(newV,"su"),W,Wp,wAc:acs(W),wpAc:acs(Wp),praise:W.filter(v=>v.type==="칭찬").length,team:byTeam(W),teamP:byTeam(Wp),topicRows,weeks,repeat,list,
   req:W.filter(v=>v.st==="requested"||v.st==="done").length,reqAll:voc.filter(v=>v.st==="requested"||v.st==="done").length,doneAll:voc.filter(v=>v.st==="done").length,
   regions:Object.entries(reg).sort((a,b)=>b[1]-a[1]).slice(0,6),noBr:P.filter(v=>v.br==="n").length,rateAvg:rates.length?Math.round(rates.reduce((a,b)=>a+b,0)/rates.length):null,rateHi:rates.filter(r=>r>=80).length,pNote:P.filter(v=>(noteOf(v)||"").trim()).length};
 }
@@ -53,7 +53,7 @@ function bossSummary(s){
  const t=s.team.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
  out.push("이번 기간"+per+" 방문분에서 나온 학원 VOC는 <b class=\"hl\">"+s.W.length+"건("+s.wAc+"개 학원, 개선·의견 "+(s.W.length-s.praise)+" · 칭찬 "+s.praise+")</b>입니다. 직전 기간은 "+s.Wp.length+"건("+s.wpAc+"곳)이었습니다. 방문 기록은 "+s.P.length+"건, 학원 VOC 칸 입력은 "+s.pNote+"건("+Math.round(bPct(s.pNote,s.P.length))+"%)입니다.");
  if(t.length){const top=s.topicRows.filter(r=>r[0]!=="칭찬"&&r[0]!=="기타")[0];out.push("사업팀별로는 "+t.map(x=>bE(x[0])+" "+x[1]+"건").join(", ")+"입니다."+(top?" 주제는 <b class=\"hl\">"+bE(top[0])+" "+top[1]+"건("+top[2]+"곳)</b>이 가장 많았습니다.":""));}
- const rp=s.repeat.filter(r=>r.pn>0).slice(0,3);if(rp.length)out.push("직전 4주에도 나온 주제가 이어졌습니다: "+rp.map(r=>bE(r.k)+"(이번 "+r.n+"건 · 직전 4주 "+r.pn+"건)").join(", ")+".");
+ const rp=s.repeat.filter(r=>r.pn>0).slice(0,3);if(rp.length)out.push("직전 4개 기간에도 나온 주제가 이어졌습니다: "+rp.map(r=>bE(r.k)+"(이번 "+r.n+"건 · 직전 4주 "+r.pn+"건)").join(", ")+".");
  if(s.req||s.reqAll)out.push("이번 기간 답변 요청은 "+s.req+"건입니다. 누적 요청 "+s.reqAll+"건 중 "+s.doneAll+"건이 답변 완료됐습니다.");
  out.push("영업 현황: 방문 학원 "+bN(s.now.ac)+"곳(+"+(s.now.ac-s.prev.ac)+"), 방문 "+bN(s.now.n)+"건(+"+(s.now.n-s.prev.n)+"), 재방문 필요 "+s.now.need+"곳("+(s.now.need-s.prev.need>=0?"+":"")+(s.now.need-s.prev.need)+")입니다."+(s.newV.length?" 이번 기간 처음 방문한 "+s.newV.length+"곳 중 G.I '없음'은 "+Math.round(bPct(s.newGi.n,s.newV.length))+"%입니다.":""));
  return out;
@@ -66,7 +66,7 @@ function bossHTML(s,opt){
  const stack=(o,lab)=>{const t=o.u+o.c+o.n;if(!t)return"";const w=k=>bPct(o[k],t);return'<div class="stack"><span class="s-use" style="width:'+w("u")+'%">'+lab+' 사용 '+o.u+' · '+w("u")+'%</span><span class="s-out" style="width:'+w("c")+'%">'+o.c+'</span><span class="s-none" style="width:'+w("n")+'%">없음 '+o.n+' · '+w("n")+'%</span></div>';};
  const girow=(lab,a,b)=>'<tr><td><b>'+lab+'</b> ('+bMd(s.pt)+' → '+bMd(s.to)+')</td>'+["u","c","n","x"].map(k=>'<td class="c">'+bN(b[k])+' → '+bN(a[k])+dl(a[k],b[k])+'</td>').join("")+'</tr>';
  const sum=(opt.summary&&opt.summary.length?opt.summary:bossSummary(s));
- let h='<header><div class="crumb">채널마케팅본부 › 학원 VOC</div><h1>학원 VOC 주간 현황</h1><div class="meta">분석 기간 '+s.from.slice(0,4)+"."+bDot(s.from)+" ~ "+bDot(s.to)+' 방문분(목~수) · 작성 '+bDot(rep)+' · 출처: NE 영업 허브(방문 기록 '+bN(s.now.n)+'건, VOC 목록)</div></header>';
+ let h='<header><div class="crumb">채널마케팅본부 › 학원 VOC</div><h1>학원 VOC 주간 현황</h1><div class="meta">분석 기간 '+s.from.slice(0,4)+"."+bDot(s.from)+" ~ "+bDot(s.to)+' 방문분'+(s.wk?'(목~수)':'('+s.len+'일)')+' · 작성 '+bDot(rep)+' · 출처: NE 영업 허브(방문 기록 '+bN(s.now.n)+'건, VOC 목록)</div></header>';
  h+='<div class="summary"><h3>핵심 요약</h3><ol>'+sum.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
  h+='<h2>1. 전체 영업 현황 (직전 기간 대비)</h2><div class="grid g4">'+kpi(bN(s.now.ac),"방문 학원 (누적)","+"+(s.now.ac-s.prev.ac)+" ("+bN(s.prev.ac)+"→"+bN(s.now.ac)+")")+kpi(bN(s.now.n),"방문 건수 (누적)","+"+(s.now.n-s.prev.n)+" ("+bN(s.prev.n)+"→"+bN(s.now.n)+")")+kpi(bN(s.now.re),"재방문 건수","+"+(s.now.re-s.prev.re)+" ("+s.prev.re+"→"+s.now.re+")","amber")+kpi(bN(s.now.need),"재방문 필요 학원",(s.now.need-s.prev.need>=0?"+":"")+(s.now.need-s.prev.need)+" ("+s.prev.need+"→"+s.now.need+")")+'</div>';
  h+='<div class="card"><h3>GI · SYNC 사용 경험</h3><table><tr><th></th><th class="c">사용중</th><th class="c">이탈</th><th class="c">없음</th><th class="c">미입력</th></tr>'+girow("GI",s.now.gi,s.prev.gi)+girow("SYNC",s.now.su,s.prev.su)+'</table><div class="legend" style="margin-top:12px"><i class="s-use"></i>사용중<i class="s-out"></i>이탈<i class="s-none"></i>없음</div><div style="margin-top:6px"><b>누적 (응답 '+bN(s.now.gi.u+s.now.gi.c+s.now.gi.n)+'곳)</b></div>'+stack(s.now.gi,"GI")+stack(s.now.su,"SYNC")+(s.newV.length?'<div style="margin-top:10px"><b>이번 기간 신규 방문 학원 ('+s.newV.length+'곳)</b></div>'+stack(s.newGi,"GI")+stack(s.newSu,"SYNC"):"");
@@ -74,13 +74,13 @@ function bossHTML(s,opt){
  const tm=s.team.filter(x=>x[0]!=="마케팅팀").map(x=>x[1]).join(" · ");
  h+='<h2>2. 학원 VOC 접수 현황</h2><div class="grid g4">'+kpi(s.W.length,"이번 기간 VOC (칭찬 "+s.praise+")","직전 "+s.Wp.length+"건","red")+kpi(s.wAc,"VOC가 나온 학원","직전 "+s.wpAc+"곳")+kpi(tm,"교재개발 · 서비스기획 · 영업")+kpi(s.req,"이번 기간 답변 요청","누적 요청 "+s.reqAll+" · 완료 "+s.doneAll)+'</div>';
  const mxw=Math.max(1,...s.weeks.map(w=>w.voc));
- h+='<div class="card"><h3>기간별 방문, 학원 VOC 칸 입력, VOC (방문일 기준 · 목~수)</h3><table><tr><th>기간</th><th class="c">방문 기록</th><th class="c">학원 VOC 칸 입력</th><th>VOC (학원 수)</th></tr>'+s.weeks.map(w=>'<tr><td>'+bMd(w.s)+'~'+bMd(w.e)+'</td><td class="c">'+w.n+'</td><td class="c">'+w.note+(w.n?' ('+Math.round(w.note/w.n*100)+'%)':"")+'</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:'+Math.round(w.voc/mxw*1000)/10+'%"></i></div><span class="val">'+w.voc+' ('+w.ac+')</span></div></td></tr>').join("")+'</table></div>';
+ h+='<div class="card"><h3>기간별 방문, 학원 VOC 칸 입력, VOC (방문일 기준 · '+(s.wk?'목~수':s.len+'일 단위')+')</h3><table><tr><th>기간</th><th class="c">방문 기록</th><th class="c">학원 VOC 칸 입력</th><th>VOC (학원 수)</th></tr>'+s.weeks.map(w=>'<tr><td>'+bMd(w.s)+'~'+bMd(w.e)+'</td><td class="c">'+w.n+'</td><td class="c">'+w.note+(w.n?' ('+Math.round(w.note/w.n*100)+'%)':"")+'</td><td><div class="bar-row" style="grid-template-columns:1fr 70px;margin:0"><div class="bar"><i style="width:'+Math.round(w.voc/mxw*1000)/10+'%"></i></div><span class="val">'+w.voc+' ('+w.ac+')</span></div></td></tr>').join("")+'</table></div>';
  h+='<div class="grid g2"><div class="card"><h3>팀별 (이번 기간 '+s.W.length+'건)</h3>'+bars(s.team,s.W.length)+'<div class="note">직전 기간('+bMd(s.pf)+'~'+bMd(s.pt)+') '+s.Wp.length+'건: '+s.teamP.filter(x=>x[1]).map(x=>bE(x[0].replace("팀",""))+" "+x[1]).join(", ")+'</div></div><div class="card"><h3>주제별 (이번 기간 '+s.W.length+'건)</h3>'+(s.topicRows.length?bars(s.topicRows.slice(0,8),s.W.length,r=>r[0]==="칭찬"?"green":""):'<div class="note">VOC가 없습니다.</div>')+'</div></div>';
  if(s.list.length)h+='<div class="card"><h3>이번 기간 VOC '+s.W.length+'건</h3><table><tr><th style="width:22%">학원 (방문일, 건수)</th><th>VOC (담당 팀)</th></tr>'+s.list.map(([ac,L])=>'<tr><td>'+bE(ac)+'<br><span style="color:var(--sub)">'+bMd(L[0].d)+(L[0].region?" · "+bE(L[0].region):"")+' · '+L.length+'건</span></td><td>'+L.map(v=>bE((v.desc||v.t||"").replace(/\s+/g," ").trim())+' <span style="color:var(--sub)">('+bE((v.team||"미배정").replace("팀",""))+(v.type==="칭찬"?" · 칭찬":"")+(v.st==="requested"?" · 답변 요청":v.st==="done"?" · 답변 완료":"")+')</span>').join(" · ")+'</td></tr>').join("")+'</table></div>';
  h+='<h2>3. 사업팀별 정리</h2>';
  B_TEAMS.forEach(t=>{const L=s.W.filter(v=>v.team===t);if(!L.length)return;const tp={};L.forEach(v=>{const k=v.type==="칭찬"?"칭찬":(v.topic||"기타");(tp[k]=tp[k]||[]).push(v);});
   h+='<div class="card"><h3><span class="tag '+({"교재개발팀":"t-amber","서비스기획팀":"t-blue","영업팀":"t-green","마케팅팀":"t-purple"}[t])+'">'+L.length+'건</span>'+bE(t)+'</h3><table><tr><th style="width:24%">주제 (건수 · 학원)</th><th>내용</th></tr>'+Object.entries(tp).sort((a,b)=>b[1].length-a[1].length).map(([k,X])=>'<tr><td><b>'+bE(k)+'</b><br><span style="color:var(--sub)">'+X.length+'건 · '+new Set(X.map(v=>v.ac)).size+'곳</span></td><td>'+X.map(v=>'<b>'+bE(v.ac)+'</b>: '+bE((v.desc||v.t||"").replace(/\s+/g," ").trim())+(v.ans?' <span style="color:var(--sub)">→ 답변: '+bE(v.ans.replace(/\s+/g," ").trim())+'</span>':"")).join("<br>")+'</td></tr>').join("")+'</table></div>';});
- if(s.repeat.length)h+='<div class="card"><h3><span class="tag t-red">추적</span>여러 학원에서 나왔거나 직전 4주에도 나온 주제</h3><table><tr><th>주제</th><th class="c">이번 기간 (학원)</th><th class="c">직전 4주 (학원)</th></tr>'+s.repeat.map(r=>'<tr><td>'+bE(r.k)+'</td><td class="c">'+r.n+'건 ('+r.a+'곳)</td><td class="c">'+(r.pn?r.pn+'건 ('+r.pa+'곳)':"—")+'</td></tr>').join("")+'</table></div>';
+ if(s.repeat.length)h+='<div class="card"><h3><span class="tag t-red">추적</span>여러 학원에서 나왔거나 직전 4개 기간에도 나온 주제</h3><table><tr><th>주제</th><th class="c">이번 기간 (학원)</th><th class="c">직전 4개 기간 (학원)</th></tr>'+s.repeat.map(r=>'<tr><td>'+bE(r.k)+'</td><td class="c">'+r.n+'건 ('+r.a+'곳)</td><td class="c">'+(r.pn?r.pn+'건 ('+r.pa+'곳)':"—")+'</td></tr>').join("")+'</table></div>';
  if(opt.insight)h+='<div class="card"><h3><span class="tag t-green">시사점</span>이번 기간 정리</h3><div class="so">'+bE(opt.insight)+'</div></div>';
  h+='<footer>작성 기준: NE 영업 허브 방문 기록 '+bN(s.now.n)+'건('+s.to.slice(0,4)+"."+bDot(rep)+' 집계). 이번 분석 기간('+per+') 방문 기록 '+s.P.length+'건과 같은 기간 VOC '+s.W.length+'건을 기준으로 집계했습니다. 영업자별 현황은 제외했습니다. 학원명이 포함된 내부 자료이므로 외부 공유 시 주의가 필요합니다.</footer>';
  return'<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>학원 VOC 주간 현황 ('+bDot(s.from)+'~'+bDot(s.to)+')</title>\n<style>\n'+BOSS_CSS+'\n</style>\n</head>\n<body>\n<div class="wkbar" id="wkbar"></div>\n<script src="/weeks.js"></'+'script>\n<div class="wrap">\n'+h+'\n</div>\n</body>\n</html>\n';
